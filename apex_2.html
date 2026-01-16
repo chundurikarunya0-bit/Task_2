@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Intermediate HTML, CSS & JavaScript</title>
+
+    <style>
+        /* ===== Global Styles ===== */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f6f8;
+        }
+
+        header {
+            background: #2e8b8b;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+
+        /* ===== Layout ===== */
+        .container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        /* ===== Contact Form ===== */
+        .form-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .form-box h2 {
+            margin-bottom: 15px;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        button {
+            background: #2e8b8b;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #256f6f;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        /* ===== To-Do List ===== */
+        .todo-box {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        ul {
+            padding: 0;
+        }
+
+        li {
+            list-style: none;
+            background: #eee;
+            padding: 8px;
+            margin: 5px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Intermediate HTML, CSS & JavaScript</h1>
+</header>
+
+<div class="container">
+
+    <!-- Contact Form -->
+    <div class="form-box">
+        <h2>Contact Form</h2>
+
+        <form onsubmit="return validateForm()">
+            <input type="text" id="name" placeholder="Your Name">
+            <span class="error" id="nameError"></span>
+
+            <input type="email" id="email" placeholder="Your Email">
+            <span class="error" id="emailError"></span>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+
+    <!-- To-Do List -->
+    <div class="todo-box">
+        <h2>To-Do List</h2>
+
+        <input type="text" id="taskInput" placeholder="Enter task">
+        <button onclick="addTask()">Add Task</button>
+
+        <ul id="taskList"></ul>
+    </div>
+
+</div>
+
+<script>
+    /* ===== Form Validation ===== */
+    function validateForm() {
+        let name = document.getElementById("name").value;
+        let email = document.getElementById("email").value;
+
+        let valid = true;
+
+        document.getElementById("nameError").innerText = "";
+        document.getElementById("emailError").innerText = "";
+
+        if (name === "") {
+            document.getElementById("nameError").innerText = "Name is required";
+            valid = false;
+        }
+
+        if (email === "") {
+            document.getElementById("emailError").innerText = "Email is required";
+            valid = false;
+        } else if (!email.includes("@")) {
+            document.getElementById("emailError").innerText = "Invalid email format";
+            valid = false;
+        }
+
+        return valid;
+    }
+
+    /* ===== To-Do List ===== */
+    function addTask() {
+        let taskInput = document.getElementById("taskInput");
+        let taskText = taskInput.value;
+
+        if (taskText === "") return;
+
+        let li = document.createElement("li");
+        li.innerHTML = taskText + 
+            `<button onclick="this.parentElement.remove()">X</button>`;
+
+        document.getElementById("taskList").appendChild(li);
+        taskInput.value = "";
+    }
+</script>
+
+</body>
+</html>
